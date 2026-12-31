@@ -1,9 +1,58 @@
 [
  {
-  "name": "Truck Garage",
-  "about": "Three levels with two ramps, 21 trucks",
-  "file": "truck-garage.json",
-  "pieces": 976,
-  "mark": "985f2cf5"
+  "name": "Cozy Cabin",
+  "about": "A small house with a porch, a table and a cupboard",
+  "file": "cabin.json",
+  "pieces": 144,
+  "mark": "3c6a5b71"
+ },
+ {
+  "name": "Little Castle",
+  "about": "Walls with battlements, four towers and a gate",
+  "file": "castle.json",
+  "pieces": 270,
+  "mark": "c6e2c5fe"
+ },
+ {
+  "name": "Garden Gazebo",
+  "about": "Somewhere to sit, on a raised floor",
+  "file": "gazebo.json",
+  "pieces": 84,
+  "mark": "92c8bcad"
+ },
+ {
+  "name": "Market Stalls",
+  "about": "Four stalls round a small square",
+  "file": "market.json",
+  "pieces": 91,
+  "mark": "83150ac0"
+ },
+ {
+  "name": "Hedge Maze",
+  "about": "In at the front, out at the back. Good luck",
+  "file": "maze.json",
+  "pieces": 192,
+  "mark": "ad51ba4d"
+ },
+ {
+  "name": "Little Pagoda",
+  "about": "Three storeys with curved roofs",
+  "file": "pagoda.json",
+  "pieces": 274,
+  "mark": "217e9cd1"
+ },
+ {
+  "name": "Watchtower",
+  "about": "Four floors of view, stairs all the way up",
+  "file": "watchtower.json",
+  "pieces": 84,
+  "mark": "7994a1ae"
+ },
+ {
+  "name": "Sawmill Hall",
+  "about": "A big open roof for your sawmills and planks",
+  "file": "workshop.json",
+  "pieces": 173,
+  "mark": "e1cf2717"
  }
 ]
