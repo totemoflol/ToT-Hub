@@ -8,6 +8,7 @@
                                           share: how much of the step is done (0 to 1), if known
         window:ShowError(message, retry)
         window:ShowCatalog(join)          game not supported: the list of games
+        window:ShowKey(invite)            no key yet: join the Discord to get one
         window:SetGameName(name) / :SetCatalogIcon(index, image) / :SetAdmin(open)
         window:Finish()                   everything worked: closes itself
         window:Close()
@@ -462,6 +463,68 @@ function Window:ShowError(message, retry)
             copy.Text = ok and "Copied" or "Could not copy"
         end)
     end
+end
+
+function Window:ShowKey(invite)
+    if self.Closed then
+        return
+    end
+    self.Footer.Visible = false
+    self.Title.Text = "You need a key"
+    self.Subtitle.Text = "Join our Discord server to get a free one"
+    local panel = make("Frame", {
+        Name = "Key",
+        Position = UDim2.fromOffset(0, 112),
+        Size = UDim2.new(1, 0, 1, -112),
+        BackgroundTransparency = 1,
+    }, self.Body)
+    for index, line in ipairs({ "1. Join the Discord server", "2. Get your free key there", "3. Put it in script_key and run again" }) do
+        text(panel, {
+            Name = "Line" .. index,
+            Position = UDim2.fromOffset(0, (index - 1) * 21),
+            Size = UDim2.new(1, 0, 0, 21),
+            TextColor3 = Colors.Muted,
+            Text = line,
+        })
+    end
+    local copies = invite ~= nil and type(setclipboard) == "function"
+    if invite then
+        local chip = make("Frame", {
+            Name = "Invite",
+            Position = UDim2.fromOffset(0, 72),
+            Size = UDim2.new(1, 0, 0, 34),
+            BackgroundColor3 = Colors.Raised,
+        }, panel)
+        round(chip, 8)
+        text(chip, {
+            Name = "Link",
+            Position = UDim2.fromOffset(12, 0),
+            Size = UDim2.new(1, -24, 1, 0),
+            Font = Fonts.Strong,
+            Text = invite,
+        })
+    end
+    if copies then
+        local copy = button(panel, "primary", "Copy link", self.Accent, {
+            Name = "Copy",
+            AnchorPoint = Vector2.new(0, 1),
+            Position = UDim2.fromScale(0, 1),
+            Size = UDim2.new(0.5, -5, 0, 40),
+        })
+        copy.Activated:Connect(function()
+            local ok = pcall(setclipboard, "https://" .. invite)
+            copy.Text = ok and "Copied" or "Could not copy"
+        end)
+    end
+    local shut = button(panel, "quiet", "Close", self.Accent, {
+        Name = "Shut",
+        AnchorPoint = Vector2.new(1, 1),
+        Position = UDim2.fromScale(1, 1),
+        Size = UDim2.new(copies and 0.5 or 1, copies and -5 or 0, 0, 40),
+    })
+    shut.Activated:Connect(function()
+        self:Close()
+    end)
 end
 
 function Window:ShowCatalog(join)

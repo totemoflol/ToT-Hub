@@ -17,6 +17,8 @@
     A script delivered by Luarmor (its address in the catalog starts with
     https://) checks its key itself. The key goes in front of the loadstring:
         script_key = "KEY HERE"
+    While it still says to join the Discord for a key (NO_KEY), nothing is loaded:
+    the window says where the key is, with the invite in Loader/Discord.txt.
 ]]
 
 local NAME = "ToT Hub" -- what the player sees, whatever the game
@@ -27,6 +29,7 @@ local START_SECONDS = 20 -- the window closes after this; the script goes on
 local RELOAD = ('loadstring(game:HttpGet("%s"))()'):format(
     BASE .. "Loader.lua")
 local KEY = script_key -- the line in front of the loadstring, or nil
+local NO_KEY = { "JOIN THE DISCORD", "KEY HERE" } -- a "key" with one of these in it is the text that was there before
 
 if not game:IsLoaded() then
     game.Loaded:Wait()
@@ -41,7 +44,11 @@ local globals = (type(getgenv) == "function" and getgenv()) or _G
 
 -- Where Luarmor's scripts look for the key, also after "Play" joined another game.
 KEY = KEY or globals.script_key
-if type(KEY) == "string" and KEY ~= "" then
+local keyless = false
+for _, words in ipairs(NO_KEY) do
+    keyless = keyless or type(KEY) == "string" and string.find(string.gsub(string.upper(KEY), "%s+", " "), words, 1, true) ~= nil
+end
+if type(KEY) == "string" and KEY ~= "" and not keyless then
     globals.script_key = KEY
     RELOAD = ("script_key = %q\n"):format(KEY) .. RELOAD
 end
@@ -245,6 +252,38 @@ local function launch(entry, waitForScript, window)
     end
     step(2, "done", NAME .. " is running")
     return true
+end
+
+-- No key yet: a window that says where to get one, and no script.
+if keyless then
+    local waitWindow, waitInvite = fetchChunk("Loader/Interface.lua"), background(function()
+        return string.match(game:HttpGet(BASE .. "Loader/Discord.txt"), "discord[%w%.]*/[%w%-_/]+")
+    end, 10)
+    local Interface = runModule(waitWindow, "Interface")
+    local invite = waitInvite()
+    if session.cancelled then
+        return
+    end
+    local ok, window = pcall(function()
+        local made = Interface.new({
+            Version = VERSION,
+            OnClose = function()
+                session.cancelled = true
+            end,
+        })
+        session.window = made
+        made:ShowKey(invite)
+        return made
+    end)
+    if not ok then
+        if session.window then
+            session.window:Close()
+        end
+        notify("Join the Discord server to get a free key" .. (invite and ": " .. invite or ""))
+    elseif session.cancelled then -- a newer run started while the window opened
+        window:Close()
+    end
+    return
 end
 
 local waitCatalog, waitInterface = fetchChunk("Loader/Catalog.lua"), fetchChunk("Loader/Interface.lua")
