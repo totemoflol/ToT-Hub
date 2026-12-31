@@ -5,26 +5,5 @@
   "file": "truck-garage.json",
   "pieces": 976,
   "mark": "985f2cf5"
- },
- {
-  "name": "Grand Garage 1 of 3",
-  "about": "For a whole 5 x 5 plot, 52 trucks. First: walls, gate, ramp",
-  "file": "grand-garage-1.json",
-  "pieces": 705,
-  "mark": "a2396c58"
- },
- {
-  "name": "Grand Garage 2 of 3",
-  "about": "Second: the deck, right over the first",
-  "file": "grand-garage-2.json",
-  "pieces": 571,
-  "mark": "c5689158"
- },
- {
-  "name": "Grand Garage 3 of 3",
-  "about": "Third: sign, towers, rails and roofs, on the deck",
-  "file": "grand-garage-3.json",
-  "pieces": 696,
-  "mark": "18a8cfff"
  }
 ]
