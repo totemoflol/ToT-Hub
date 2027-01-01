@@ -360,6 +360,9 @@ function Window:SetStep(index, state, label, share)
         return
     end
     if label then
+        if index == STEPS and string.find(label, "Starting ", 1, true) == 1 and string.find(self.Entry.Path or "", "^https://") then
+            label = "Checking key, unlocking script" -- what Luarmor does now; most of the wait is this
+        end
         step.Label.Text = label
     end
     if share and state == "active" and share ~= step.Share then
@@ -692,6 +695,10 @@ function Window:_awaitHandle()
     task.spawn(function()
         local at, since = nil, os.clock()
         while not self.Closed do
+            local last = self.Steps[STEPS]
+            if last.State == "active" and os.clock() - last.Started >= 1 then
+                last.Time.Text = ("%d s"):format(os.clock() - last.Started) -- counts on: it is not stuck
+            end
             local handle = self:_handle()
             if handle and self:_underWay() then
                 if handle.Progress ~= at then
